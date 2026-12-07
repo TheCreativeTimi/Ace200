@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Ace200</title>
+<meta name="theme-color" content="#FAF5EC" />
+<meta name="description" content="Free step-by-step lessons and exam practice for LASUSTECH 200-level CS students." />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="icon" href="assets/icon-192.png" />
+<link rel="apple-touch-icon" href="assets/icon-192.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+<link rel="stylesheet" href="playful.css" />
+</head>
+<body>
+<main class="app-stage" id="appStage">
+  <div class="app-shell has-nav" id="appShell">
+    <div class="offline-banner" id="offlineBanner" role="status"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M2 2l20 20"/><path d="M8.5 16.5a5 5 0 0 1 7 0"/><path d="M5 12.55a10 10 0 0 1 5.17-2.39"/><path d="M12 20h.01"/></svg><span>You are offline. Saved lessons and practice still work.</span></div>
+    <div class="screen-scroll" id="screenScroll">
+        <section class="screen" data-screen="01-intro" data-label="01-intro · 390×844" aria-label="Intro">
+          <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+          <div class="stack-md" style="padding-top:14px;">
+            <div class="ace-logo-wrap ace-logo--sway intro-logo"><img class="ace-logo-img" src="assets/ace200-flame.png" alt="Ace200 flame logo"></div>
+            <div class="wordmark intro-in d1" style="font-size:24px;">ACE200</div>
+            <h1 class="h1 intro-in d2" style="font-size:34px; line-height:1.1;">
+              Learn smarter.<br />
+              <span style="color:var(--brand-ember);">Ace 200 Level.</span>
+            </h1>
+            <p class="muted intro-in d3" style="font-size:17px;">
+              Clear, step-by-step lessons and LASUSTECH exam drills for the two toughest courses.
+            </p>
+          </div>
+
+          <div class="intro-art intro-in d4" data-art="study"></div>
+
+          <div class="course-grid-2x2 intro-in d5">
+            <div class="ledger-strip course-theme-csc" style="border-left-color:var(--csc-solid);">
+              <span class="mono" style="font-weight:700; color:var(--csc-fg);">CSC203</span>
+              <div style="font-size:14px;">Discrete Structures</div>
+            </div>
+            <div class="ledger-strip course-theme-cos" style="border-left-color:var(--cos-solid);">
+              <span class="mono" style="font-weight:700; color:var(--cos-fg);">COS201</span>
+              <div style="font-size:14px;">Computer Programming I</div>
+            </div>
+          </div>
+
+          <div class="mt-auto stack-sm" style="padding-bottom:10px;">
+            <button type="button" class="btn btn-primary btn-full" data-go="02-pick-courses" id="startBtn">
+              <span>Let's go</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </button>
+            <p class="muted row-gap" style="justify-content:center; font-size:14px;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>Works offline once it loads</span>
+            </p>
+          </div>
+        </section>
+
+        <!-- 02 · PICK COURSES -->
+        <section class="screen" data-screen="02-pick-courses" data-label="02-pick-courses · 390×844" aria-label="Pick courses">
+          <div class="stack-sm">
+            <span class="sticker sticker--skill">FIRST RUN SETUP</span>
+            <h1 class="h1">Pick your courses</h1>
+            <p class="muted">Tap at least one course to build your study path.</p>
+          </div>
+
+          <div class="stack-sm">
+
+            <button type="button" class="course-card course-theme-csc" data-pick="CSC203" aria-pressed="false">
+              <div class="row-between">
+                <div class="row-gap">
+                  <span class="course-mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 1v5M15 1v5M9 18v5M15 18v5"/></svg></span>
+                  <div><div class="mono" style="font-weight:700;">CSC203 · Discrete Structures</div><div class="muted" style="font-size:14px;">Logic, sets, proofs &amp; counting</div></div>
+                </div>
+                <span class="sticker sticker--skill pick-state">Tap</span>
+              </div>
+            </button>
+
+            <button type="button" class="course-card course-theme-cos" data-pick="COS201" aria-pressed="false">
+              <div class="row-between">
+                <div class="row-gap">
+                  <span class="course-mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="8 6 3 12 8 18"/><polyline points="16 6 21 12 16 18"/><line x1="14" y1="4" x2="10" y2="20"/></svg></span>
+                  <div><div class="mono" style="font-weight:700;">COS201 · Computer Programming I</div><div class="muted" style="font-size:14px;">C++ basics, arrays, functions &amp; OOP</div></div>
+                </div>
+                <span class="sticker sticker--skill pick-state">Tap</span>
+              </div>
+            </button>
+
+            <button type="button" class="course-card course-theme-ift" data-pick="IFT211" aria-pressed="false">
+              <div class="row-between">
+                <div class="row-gap">
+                  <span class="course-mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 12h4l3-7 6 14 3-7h4"/></svg></span>
+                  <div><div class="mono" style="font-weight:700;">IFT211 · Digital Logic Design</div><div class="muted" style="font-size:14px;">Number systems, gates, circuits &amp; flip-flops</div></div>
+                </div>
+                <span class="sticker sticker--skill pick-state">Tap</span>
+              </div>
+            </button>
+
+            <button type="button" class="course-card course-theme-mth" data-pick="MTH201" aria-pressed="false">
+              <div class="row-between">
+                <div class="row-gap">
+                  <span class="course-mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 19V5M3 19h18M7 15c3-8 6-8 10 0"/></svg></span>
+                  <div><div class="mono" style="font-weight:700;">MTH201 · Mathematical Methods I</div><div class="muted" style="font-size:14px;">Calculus: derivatives, series &amp; integrals</div></div>
+                </div>
+                <span class="sticker sticker--skill pick-state">Tap</span>
+              </div>
+            </button>
+
+          </div>
+
+          <div class="mt-auto" style="padding-bottom:8px;">
+            <button type="button" id="pickContinueBtn" class="btn btn-primary btn-full" disabled>Continue</button>
+          </div>
+        </section>
+<section class="screen" data-screen="03-home" aria-label="Home"></section>
+<section class="screen" data-screen="04-course" aria-label="Course page"></section>
+<section class="screen" data-screen="05-lesson" aria-label="Lesson step"></section>
+<section class="screen" data-screen="06-practice" aria-label="Practice question"></section>
+<section class="screen" data-screen="07-practice-result" aria-label="Practice result"></section>
+<section class="screen" data-screen="08-mock-exam" aria-label="Mock exam"></section>
+<section class="screen" data-screen="09-exam-result" aria-label="Exam result"></section>
+<section class="screen" data-screen="10-progress" aria-label="Progress"></section>
+<section class="screen" data-screen="16-past" aria-label="Past questions"></section>
+<section class="screen" data-screen="17-lab" aria-label="Code Lab"></section>
+  <section class="screen" data-screen="11-tutor" aria-label="AI tutor"></section>
+
+        <section class="screen" data-screen="12-settings" aria-label="Settings">
+          <h1 class="h1">Settings</h1>
+          <div class="sheet-panel stack-md">
+            <div class="row-between">
+              <div><div class="h3">Dark mode</div><div class="muted" style="font-size:14px;">Deep night-study look, easy on the eyes</div></div>
+              <button type="button" class="switch-btn" id="darkSwitch" role="switch" aria-checked="false" aria-label="Toggle dark mode"><span class="switch-thumb"></span></button>
+            </div>
+            <hr class="divider" />
+            <div class="row-between">
+              <div><div class="h3">My courses</div><div class="muted" style="font-size:14px;">Change which courses show on Home</div></div>
+              <button type="button" class="btn btn-secondary" style="min-height:40px;padding:6px 12px;" data-go="02-pick-courses">Edit</button>
+            </div>
+            <hr class="divider" />
+            <div class="row-between">
+              <div><div class="h3">Welcome screen</div><div class="muted" style="font-size:14px;">Replay the intro animation</div></div>
+              <button type="button" class="btn btn-secondary" style="min-height:40px;padding:6px 12px;" data-go="01-intro">Replay</button>
+            </div>
+            <hr class="divider" />
+            <div class="row-between">
+              <div><div class="h3">Reset progress</div><div class="muted" style="font-size:14px;">Clears streak, answers and lesson progress on this device</div></div>
+              <button type="button" class="btn btn-secondary" id="resetBtn" style="min-height:40px;padding:6px 12px;">Reset</button>
+            </div>
+          </div>
+          <div class="sheet-panel stack-sm">
+            <button type="button" class="row-between" id="expandCreatorBtn" aria-expanded="false" style="background:none;border:none;padding:6px 0;cursor:pointer;color:var(--ink-primary);width:100%;min-height:44px;">
+              <span class="h3">About the creator</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+            </button>
+            <div id="creatorInlinePanel" style="display:none;padding-top:6px;" class="stack-sm">
+              <p class="muted" style="font-size:15px;">Built for LASUSTECH 200L CS students.</p>
+              <button type="button" class="btn btn-secondary" data-go="13-about-creator">Open creator page</button>
+            </div>
+            <hr class="divider" />
+            <button type="button" class="row-between" data-go="14-sources" style="background:none;border:none;padding:6px 0;cursor:pointer;color:var(--ink-primary);width:100%;min-height:44px;">
+              <span class="h3">Sources and credits</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+            </button>
+          </div>
+          <p class="muted" style="text-align:center;font-size:12px;margin-bottom:4px;">Ace200 collects anonymous usage stats (screens opened, scores) to improve the app. No names or personal details are collected.</p>
+          <p class="muted mono" style="text-align:center;font-size:13px;" id="verLine">ACE200 v0.1</p>
+        </section>
+
+        <section class="screen" data-screen="13-about-creator" aria-label="About the creator">
+          <div class="row-gap">
+            <button type="button" class="icon-btn" data-go="12-settings" aria-label="Back to Settings"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button>
+            <h1 class="h2">About the creator</h1>
+          </div>
+          <div class="sheet-panel stack-md" style="align-items:flex-start;margin-top:8px;">
+            <div class="ace-logo-wrap"><img class="ace-logo-img" src="assets/ace200-flame.png" alt="Ace200 flame logo"></div>
+            <div class="stack-sm">
+              <div class="wordmark" style="font-size:20px;">ACE200</div>
+              <h2 class="h1">Made by Oluwanifemi Ashafa</h2>
+              <p style="font-size:17px;font-weight:600;">200-level Computer Science, LASUSTECH</p>
+              <p class="muted">Built for coursemates, free to use.</p>
+            </div>
+            <a class="btn btn-primary portfolio-link" href="https://timigraphics.vercel.app" target="_blank" rel="noopener">
+              <span>See my portfolio</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>
+            </a>
+          </div>
+        </section>
+
+        <section class="screen" data-screen="14-sources" aria-label="Sources and credits">
+          <div class="row-gap">
+            <button type="button" class="icon-btn" data-go="12-settings" aria-label="Back to Settings"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button>
+            <h1 class="h2">Sources &amp; credits</h1>
+          </div>
+          <p class="muted" style="font-size:15px;">Ace200 lessons are written for this app. They are checked against open textbooks and courseware, which are credited here. Where a lesson adapts a share-alike source, the lesson is shared under the same licence.</p>
+          <div class="stack-sm">
+            <a class="sheet-panel row-between" href="https://discrete.openmathbooks.org/" target="_blank" rel="noopener" style="text-decoration:none;color:var(--ink-primary);"><div><div class="h3">Discrete Mathematics: An Open Introduction</div><div class="muted" style="font-size:14px;">Oscar Levin · CSC203 · CC BY-SA</div></div><span class="sticker sticker--skill">Open</span></a>
+            <a class="sheet-panel row-between" href="https://ocw.mit.edu/" target="_blank" rel="noopener" style="text-decoration:none;color:var(--ink-primary);"><div><div class="h3">MIT OpenCourseWare</div><div class="muted" style="font-size:14px;">6.042J · CSC203 · CC BY-NC-SA</div></div><span class="sticker sticker--skill">Open</span></a>
+            <a class="sheet-panel row-between" href="https://www.learncpp.com/" target="_blank" rel="noopener" style="text-decoration:none;color:var(--ink-primary);"><div><div class="h3">learncpp.com</div><div class="muted" style="font-size:14px;">COS201 · further reading, linked only</div></div><span class="sticker sticker--skill">Open</span></a>
+          </div>
+        </section>
+
+    </div>
+      <nav class="bottom-nav is-hidden" id="bottomNav" aria-label="Primary navigation">
+        <button type="button" class="nav-item is-active" data-nav="03-home">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+          <span>Home</span>
+        </button>
+        <button type="button" class="nav-item" data-nav="06-practice">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          <span>Practice</span>
+        </button>
+        <button type="button" class="nav-item" data-nav="10-progress">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          <span>Progress</span>
+        </button>
+        <button type="button" class="nav-item" data-nav="11-tutor">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <span>Tutor</span>
+        </button>
+        <button type="button" class="nav-item" data-nav="12-settings">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>Settings</span>
+        </button>
+      </nav>
+<div class="modal-backdrop" id="submitModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="sheet-panel stack-md" style="width:100%;max-width:340px;">
+          <h2 class="h2" id="modalTitle" data-i="title">Submit mock exam?</h2>
+          <p class="muted" id="modalMsg"></p>
+          <div class="row-gap"><button type="button" class="btn btn-secondary" id="cancelSubmitBtn" style="flex:1;">Keep going</button><button type="button" class="btn btn-primary" id="confirmSubmitBtn" style="flex:1;">Submit now</button></div>
+        </div></div>
+  </div>
+</main>
+<script src="art.js"></script>
+<script src="visuals.js"></script>
+<script src="data.js"></script>
+<script src="past.js"></script>
+<script src="analytics.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

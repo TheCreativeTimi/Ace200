@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Ace200 Stats</title>
+<style>
+:root{--bg:#f6f3ec;--card:#fff;--ink:#14110f;--mut:#6b655d;--acc:#ff5a36;--ok:#1f9d55;--line:#14110f}
+@media(prefers-color-scheme:dark){:root{--bg:#12141c;--card:#1b1f2b;--ink:#eef0f7;--mut:#9aa0b4;--line:#eef0f7}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,sans-serif;padding:16px}
+.w{max-width:640px;margin:0 auto}h1{font-size:22px;margin:4px 0 14px;display:flex;justify-content:space-between;align-items:center}
+.card{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.live{display:flex;align-items:center;gap:12px}.dot{width:14px;height:14px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 rgba(31,157,85,.6);animation:p 1.6s infinite}
+@keyframes p{70%{box-shadow:0 0 0 12px rgba(31,157,85,0)}100%{box-shadow:0 0 0 0 rgba(31,157,85,0)}}
+.big{font-size:44px;font-weight:800;line-height:1}.mut{color:var(--mut);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.grid .card{margin:0}.n{font-size:28px;font-weight:800}
+h2{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin:0 0 8px}
+.bars{display:flex;align-items:flex-end;gap:4px;height:90px}.bars i{flex:1;background:var(--acc);border-radius:4px 4px 0 0;min-height:2px;position:relative}
+.lab{display:flex;gap:4px;font-size:10px;color:var(--mut)}.lab span{flex:1;text-align:center}
+.row{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px dashed rgba(127,127,127,.4);font-size:14px}.row:last-child{border:0}
+input,button{font:inherit;padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink)}button{background:var(--acc);color:#fff;font-weight:700;cursor:pointer}
+.err{color:#d6334a;font-weight:600}
+</style></head><body><div class="w">
+<h1>Ace200 Stats <button id="out" style="display:none;background:transparent;color:var(--mut);border-width:1px;padding:4px 8px;font-size:12px">Lock</button></h1>
+<div id="gate" class="card"><h2>Passcode</h2><div style="display:flex;gap:8px"><input id="k" type="password" placeholder="Admin passcode" style="flex:1"><button id="go">Open</button></div><div id="e" class="err" style="margin-top:8px"></div></div>
+<div id="main" style="display:none"></div>
+<p class="mut" id="foot" style="text-align:center"></p></div>
+<script>
+var $=function(s){return document.querySelector(s)},K='';try{K=localStorage.getItem('ace200.admin')||''}catch(e){}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function list(t,a){return '<div class="card"><h2>'+t+'</h2>'+(a.length?a.map(function(x){return '<div class="row"><span>'+esc(x.name)+'</span><b>'+x.n+'</b></div>'}).join(''):'<div class="mut">Nothing yet</div>')+'</div>'}
+function draw(d){var max=Math.max.apply(null,d.daily.map(function(x){return x.users}).concat([1]));
+$('#main').innerHTML='<div class="card live"><span class="dot"></span><div><div class="big">'+d.online+'</div><div class="mut">online now (last 5 minutes)</div></div></div>'+
+'<div class="grid"><div class="card"><div class="n">'+d.today+'</div><div class="mut">students, last 24h</div></div><div class="card"><div class="n">'+d.week+'</div><div class="mut">students, 7 days</div></div><div class="card"><div class="n">'+d.visitsToday+'</div><div class="mut">visits, last 24h</div></div><div class="card"><div class="n">'+d.total+'</div><div class="mut">students, all time</div></div></div>'+
+'<div class="card" style="margin-top:12px"><h2>Students per day (14 days)</h2><div class="bars">'+d.daily.map(function(x){return '<i title="'+x.d+': '+x.users+'" style="height:'+Math.max(3,x.users/max*100)+'%"></i>'}).join('')+'</div><div class="lab">'+d.daily.map(function(x){return '<span>'+x.d.slice(8)+'</span>'}).join('')+'</div></div>'+
+list('What students do (7 days)',d.actions)+list('Most visited screens (7 days)',d.screens)+list('Course visitors (7 days)',d.courses)+list('Practised topics (7 days)',d.topics);
+$('#foot').textContent=(d.problems&&d.problems.length?'Some sections could not load: '+d.problems.map(function(p){return p.split(':')[0]}).join(', ')+' · ':'')+'Updated '+new Date(d.at).toLocaleTimeString()+' · refreshes every 30s · counts are phones/browsers, not people'}
+function load(){fetch('/api/stats',{headers:{'x-admin-key':K}}).then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j,s:r.status}})}).then(function(r){
+ if(!r.ok){if(r.s===401){try{localStorage.removeItem('ace200.admin')}catch(e){}K='';$('#gate').style.display='block';$('#main').style.display='none';$('#out').style.display='none'}$('#e').textContent=r.j.error||'Error';return}
+ $('#gate').style.display='none';$('#main').style.display='block';$('#out').style.display='inline-block';draw(r.j)}).catch(function(){$('#e').textContent='No internet';$('#gate').style.display='block'})}
+$('#go').onclick=function(){K=$('#k').value.trim();try{localStorage.setItem('ace200.admin',K)}catch(e){}$('#e').textContent='';load()};
+$('#k').onkeydown=function(e){if(e.key==='Enter')$('#go').click()};
+$('#out').onclick=function(){try{localStorage.removeItem('ace200.admin')}catch(e){}location.reload()};
+if(K)load();setInterval(function(){if(K&&document.visibilityState==='visible')load()},30000);
+</script></body></html>

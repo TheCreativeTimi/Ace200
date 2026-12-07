@@ -1,0 +1,27 @@
+{
+ "functions": {
+  "api/tutor.js": {
+   "maxDuration": 30
+  },
+  "api/run.js": {
+   "maxDuration": 30
+  },
+  "api/stats.js": {
+   "maxDuration": 30
+  }
+ },
+ "rewrites": [
+  {
+   "source": "/ingest/batch",
+   "destination": "https://us.i.posthog.com/batch"
+  },
+  {
+   "source": "/ingest/batch/",
+   "destination": "https://us.i.posthog.com/batch/"
+  },
+  {
+   "source": "/ingest/:path*",
+   "destination": "https://us.i.posthog.com/:path*"
+  }
+ ]
+}
